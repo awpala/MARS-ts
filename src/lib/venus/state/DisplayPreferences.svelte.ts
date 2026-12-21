@@ -57,6 +57,8 @@ export class DisplayPreferences {
   showLines = $state(DEFAULT_DISPLAY_SETTINGS.showLines);
   /** Whether the editor highlights the caret line; on by default, as in Java MARS. */
   highlightCurrentLine = $state(DEFAULT_DISPLAY_SETTINGS.highlightCurrentLine);
+  /** Whether hovering editor keywords shows instruction/directive hints; on by default, as Java MARS always shows them. */
+  showHoverHints = $state(DEFAULT_DISPLAY_SETTINGS.showHoverHints);
   /** Whether memory values display as ASCII. */
   ascii = $state(DEFAULT_DISPLAY_SETTINGS.ascii);
   /** Whether register and memory values display in hexadecimal. */

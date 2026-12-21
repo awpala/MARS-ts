@@ -30,6 +30,8 @@ export interface DisplaySettings {
   showLines: boolean;
   /** Whether the editor highlights the caret line; defaults to true for older records, as in Java MARS. */
   highlightCurrentLine: boolean;
+  /** Whether hovering editor keywords shows instruction/directive hints; defaults to true for older records, as Java MARS always shows them. */
+  showHoverHints: boolean;
   /** Whether register and memory values display in hexadecimal. */
   hexValues: boolean;
   /** Whether memory addresses display in hexadecimal. */
@@ -55,6 +57,7 @@ const fields = {
   labelSortState: { default: 0, maximum: 7 },
   showLines: { default: true, required: true },
   highlightCurrentLine: { default: true },
+  showHoverHints: { default: true },
   hexValues: { default: true, required: true },
   hexAddresses: { default: true, required: true },
   speed: { default: MAX_SPEED_POSITION, required: true, maximum: MAX_SPEED_POSITION }

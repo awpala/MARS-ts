@@ -24,8 +24,8 @@
       )
       .split('\n').length
   );
-  /** Instruction hover help is withheld while a dialog owns interaction. */
-  const helpEnabled = $derived(!desktop.hasModal);
+  /** Instruction hover help is withheld while the hint preference is off or a dialog owns interaction. */
+  const helpEnabled = $derived(display.showHoverHints && !desktop.hasModal);
   /** Initialized instruction catalog, used only for hover descriptions. */
   const instructionSet = $derived(simulation.machine?.instructionSet);
   const paneId = $props.id();
@@ -115,7 +115,7 @@
   }
   function hoverSource(event: PointerEvent) {
     if (event.buttons & 1 && workspace.inputMode) workspace.inputMode.rectangular = event.ctrlKey;
-    if (!current || !instructionSet || event.buttons) {
+    if (!current || !instructionSet || !display.showHoverHints || event.buttons) {
       sourceHelp = null;
       return;
     }

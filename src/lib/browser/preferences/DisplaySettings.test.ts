@@ -17,6 +17,7 @@ const settings = {
   labelSortState: 5,
   showLines: false,
   highlightCurrentLine: true,
+  showHoverHints: true,
   hexValues: false,
   hexAddresses: false,
   speed: 12
@@ -43,7 +44,8 @@ describe('working display preference persistence', () => {
       showDataLabels: true,
       showTextLabels: true,
       labelSortState: 0,
-      highlightCurrentLine: true
+      highlightCurrentLine: true,
+      showHoverHints: true
     });
     for (const key of Object.keys(original)) {
       const missing: Record<string, unknown> = { ...original };
@@ -69,6 +71,7 @@ describe('working display preference persistence', () => {
       {},
       { ...settings, showLines: 'false' },
       { ...settings, highlightCurrentLine: 'true' },
+      { ...settings, showHoverHints: 'true' },
       { ...settings, autoSave: 'true' },
       { ...settings, clearAllOutputsOnGo: 'true' },
       { ...settings, promptClearBreakpoints: 'true' },
@@ -117,6 +120,23 @@ describe('working display preference persistence', () => {
       }
     });
     const disabled = { ...settings, highlightCurrentLine: false };
+    saveDisplaySettings(disabled, storage);
+    expect(loadDisplaySettings(storage)).toEqual(disabled);
+  });
+  it('defaults hover hints to on for older preferences and retains an explicit off choice', () => {
+    const { showHoverHints, ...older } = settings;
+    void showHoverHints;
+    expect(
+      loadDisplaySettings(() => ({ getItem: () => JSON.stringify(older), setItem: () => {} }))
+    ).toEqual({ ...older, showHoverHints: true });
+    const values = new Map<string, string>();
+    const storage = () => ({
+      getItem: (key: string) => values.get(key) ?? null,
+      setItem: (key: string, value: string) => {
+        values.set(key, value);
+      }
+    });
+    const disabled = { ...settings, showHoverHints: false };
     saveDisplaySettings(disabled, storage);
     expect(loadDisplaySettings(storage)).toEqual(disabled);
   });

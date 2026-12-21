@@ -15,6 +15,8 @@
     showLines: boolean;
     /** Required current-line highlighting preference, bindable to its owner. */
     highlightCurrentLine: boolean;
+    /** Required editor hover-hint preference, bindable to its owner. */
+    showHoverHints: boolean;
     /** Required run-speed slider position (0–40), bindable to its owner. */
     speed: number;
     /** Whether to show execution tools in place of editing tools. */
@@ -25,6 +27,7 @@
   let {
     showLines = $bindable(),
     highlightCurrentLine = $bindable(),
+    showHoverHints = $bindable(),
     speed = $bindable(),
     executeView,
     highlightedShortcut
@@ -70,6 +73,12 @@
             icon={{ glyph: 'Highlight' }}
             pressed={highlightCurrentLine}
             onclick={() => (highlightCurrentLine = !highlightCurrentLine)}
+          />
+          <IconButton
+            label="Show hover hints"
+            icon={{ glyph: 'Hint' }}
+            pressed={showHoverHints}
+            onclick={() => (showHoverHints = !showHoverHints)}
           />
         {/if}
       </ToolbarGroup>

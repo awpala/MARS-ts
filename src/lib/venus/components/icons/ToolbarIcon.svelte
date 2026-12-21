@@ -29,6 +29,7 @@
     | 'Values'
     | 'Lines'
     | 'Highlight'
+    | 'Hint'
     | 'Input'
     | 'Exceptions'
     | 'Memory';

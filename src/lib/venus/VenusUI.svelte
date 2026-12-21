@@ -101,6 +101,7 @@
       {highlightedShortcut}
       bind:showLines={display.showLines}
       bind:highlightCurrentLine={display.highlightCurrentLine}
+      bind:showHoverHints={display.showHoverHints}
       bind:speed={display.speed}
       executeView={executingView}
     />

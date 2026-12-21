@@ -182,6 +182,22 @@ test('source hover shows instruction syntax and documentation without interferin
   await expect.poll(() => source.evaluate((node) => node.scrollLeft)).toBeGreaterThan(0);
   await hoverToken('li');
   await expect(tooltip).toContainText('Load Immediate');
+  // The persisted hover-hint toggle suppresses keyword reference popups.
+  const hints = page.getByRole('button', { name: 'Show hover hints', exact: true });
+  await expect(hints).toHaveAttribute('aria-pressed', 'true');
+  await hints.click();
+  await expect(hints).toHaveAttribute('aria-pressed', 'false');
+  await expect(tooltip).toBeHidden();
+  await hoverToken('li');
+  await expect(tooltip).toBeHidden();
+  await page.reload();
+  await waitForDesktop(page);
+  await expect(hints).toHaveAttribute('aria-pressed', 'false');
+  await hoverToken('li');
+  await expect(tooltip).toBeHidden();
+  await hints.click();
+  await hoverToken('li');
+  await expect(tooltip).toContainText('Load Immediate');
   await source.press('Control+End');
   await expect(tooltip).toBeHidden();
   await source.press('x');
@@ -281,7 +297,8 @@ test('working display settings and run speed survive reload', async ({ page }) =
   await page.getByRole('button', { name: 'Edit', exact: true }).click();
   const editing = page.getByRole('group', { name: 'Editing actions', exact: true });
   const lines = editing.getByRole('button', { name: 'Show line numbers', exact: true });
-  await expect(editing.getByRole('button').last()).toHaveAccessibleName('Highlight current line');
+  await expect(editing.getByRole('button').nth(-2)).toHaveAccessibleName('Highlight current line');
+  await expect(editing.getByRole('button').last()).toHaveAccessibleName('Show hover hints');
   await lines.press('Shift+Tab');
   await page.keyboard.press('Tab');
   await expect(lines).toHaveAccessibleDescription('Show line numbers');

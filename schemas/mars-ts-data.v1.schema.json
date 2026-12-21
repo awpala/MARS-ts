@@ -204,6 +204,7 @@
         },
         "showLines": { "type": "boolean" },
         "highlightCurrentLine": { "type": "boolean" },
+        "showHoverHints": { "type": "boolean" },
         "hexValues": { "type": "boolean" },
         "hexAddresses": { "type": "boolean" },
         "speed": {
