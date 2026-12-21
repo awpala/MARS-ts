@@ -202,7 +202,7 @@ export const menus: readonly {
 }[] = [
   { name: 'File', groups: [fileActions] },
   { name: 'Edit', groups: [editActions] },
-  { name: 'Run', groups: [runActions, [...breakpointActions].reverse()] }
+  { name: 'Run', groups: [runActions, breakpointActions.toReversed()] }
 ];
 
 /** Tools that remain unavailable, in menu order. */

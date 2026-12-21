@@ -72,7 +72,7 @@ interface SimulationRun {
 
 /** Copy breakpoints into ascending order for binary search, or null when empty, as SimThread.construct does. */
 function sortedBreakpoints(points: readonly number[] | null): number[] | null {
-  return points?.length ? [...points].sort((a, b) => a - b) : null;
+  return points?.length ? points.toSorted((a, b) => a - b) : null;
 }
 
 /** Canonical execution loop with per-session state and bounded, injected cooperative yields. */

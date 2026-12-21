@@ -202,6 +202,8 @@ test('saved dark palette is applied before hydration', async ({ page }) => {
   );
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  // The color-scheme hint covers the canvas and native controls before the stylesheet applies.
+  await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'dark');
   await expect(page.getByTestId('desktop-loading')).toHaveCSS(
     'background-color',
     'rgb(32, 40, 51)'
@@ -224,10 +226,14 @@ test('invalid preferences and unavailable storage keep appearance usable', async
       }
     });
   });
+  const colorScheme = page.locator('meta[name="color-scheme"]');
+  await expect(colorScheme).toHaveAttribute('content', 'light');
   await toggle.click();
   await expect(page.getByTestId('desktop')).toHaveCSS('background-color', 'rgb(32, 40, 51)');
+  await expect(colorScheme).toHaveAttribute('content', 'dark');
   await toggle.click();
   await expect(page.getByTestId('desktop')).toHaveCSS('background-color', 'rgb(237, 237, 237)');
+  await expect(colorScheme).toHaveAttribute('content', 'light');
 });
 
 test('slider visibly travels in both directions even with reduced motion enabled', async ({

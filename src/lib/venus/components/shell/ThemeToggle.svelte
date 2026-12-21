@@ -13,6 +13,9 @@
     dark = checked;
     const theme = dark ? 'dark' : 'light';
     document.documentElement.dataset.theme = theme;
+    document
+      .querySelector<HTMLMetaElement>('meta[name="color-scheme"]')
+      ?.setAttribute('content', theme);
     saveTheme(theme);
   }
 </script>

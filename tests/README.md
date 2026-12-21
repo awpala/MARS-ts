@@ -12,6 +12,7 @@ This directory owns cross-module TypeScript comparisons, browser workflow scenar
 | [Java oracle](oracle/README.md)        | Produce and recheck deterministic whole-program captures and class-level probes from the unchanged legacy implementation         | A successful Java recheck establishes fixture reproducibility; the TypeScript consumers establish covered port behavior |
 | [Browser scenarios](browser/README.md) | Exercise the mounted desktop, real execution, source persistence, controls, and component lifetimes                              | Establish browser integration behavior within the tested workflows                                                      |
 | [Development tooling](tooling/README.md) | Exercise installed tool APIs against supported source constructs and production modules | Establish analyzer compatibility without changing application behavior |
+| [Web standards audits](web-audit/README.md) | Scan authored sources and the built app's rendered pages for legacy web platform patterns; look up live MDN compatibility and Baseline | Advisory findings for web standards review; establishes no simulator behavior or cross-browser support |
 
 The [Vitest configuration](../vite.config.ts) discovers `tests/**/*.test.ts` together with JavaScript and TypeScript tests under `src/`, excluding Svelte component test files. It runs in a Node environment, limits workers to two, and requires assertions. Browser `.spec.ts` files belong to the separate Playwright suite.
 

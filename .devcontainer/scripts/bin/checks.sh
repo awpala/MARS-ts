@@ -8,13 +8,16 @@
 #   docs     ADR index matches the decision records on disk
 #   legacy   build the Java MARS oracle, smoke it, and verify captured fixtures
 #   app      svelte-check, ESLint, Prettier, Vitest, production build
+#   web      web standards audits: legacy-pattern scans of authored sources and of
+#            the HTML the built app serves and renders in Chromium (findings are
+#            advisory; a failed scan, capture, or unscanned page fails the gate)
 #
 # Before the SvelteKit app is scaffolded (no package.json), the app tier is
 # reported as SKIPPED -- listed in the summary, never counted as passed. Every
 # other missing input is a failure: a damaged or wrongly mounted workspace must
 # not report success by skipping a tier.
 #
-# Usage: checks.sh [harness|docs|legacy|app]   (no argument runs everything)
+# Usage: checks.sh [harness|docs|legacy|app|web]   (no argument runs everything)
 #
 # No -e: a failing gate must not hide another diagnostic.
 set -uo pipefail
@@ -27,7 +30,7 @@ declare -a FAILURES=()
 declare -a SKIPPED=()
 
 if [ "$#" -gt 1 ]; then
-  echo "Usage: $0 [harness|docs|legacy|app]" >&2
+  echo "Usage: $0 [harness|docs|legacy|app|web]" >&2
   exit 2
 fi
 
@@ -166,19 +169,35 @@ check_app() {
   run_gate "app: build" npm --prefix "${APP_DIR}" run build
 }
 
+# Findings are advisory and reviewed under docs/agents/workflow.md#web-standards; the
+# commands fail only when a scan, build, or capture cannot complete.
+check_web() {
+  if [ ! -f "${APP_DIR}/package.json" ]; then
+    echo
+    echo "=== web ==="
+    echo "--- SKIPPED: web (SvelteKit app not scaffolded; no package.json)"
+    SKIPPED+=("web (not scaffolded)")
+    return
+  fi
+  run_gate "web: source legacy-pattern scan" npm --prefix "${APP_DIR}" run audit:web
+  run_gate "web: rendered legacy-pattern scan" npm --prefix "${APP_DIR}" run audit:rendered
+}
+
 case "${1:-all}" in
   harness) check_harness ;;
   docs) check_docs ;;
   legacy) check_legacy ;;
   app) check_app ;;
+  web) check_web ;;
   all)
     check_harness
     check_docs
     check_legacy
     check_app
+    check_web
     ;;
   *)
-    echo "Usage: $0 [harness|docs|legacy|app]" >&2
+    echo "Usage: $0 [harness|docs|legacy|app|web]" >&2
     exit 2
     ;;
 esac

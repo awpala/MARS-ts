@@ -4,14 +4,20 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="text-scale" content="scale" />
+    <meta name="color-scheme" content="light" />
     <script>
-      // Apply the saved palette before the stylesheet and desktop can paint.
+      // Apply the saved palette before the stylesheet and desktop can paint. The color-scheme
+      // meta gives the browser canvas and native controls the same scheme until CSS loads.
       // The key matches THEME_STORAGE_KEY in src/lib/browser/preferences/ThemePreference.ts.
-      try {
-        document.documentElement.dataset.theme =
-          localStorage.getItem('mars-ts:theme:v1') === 'dark' ? 'dark' : 'light';
-      } catch {
-        document.documentElement.dataset.theme = 'light';
+      {
+        let theme = 'light';
+        try {
+          if (localStorage.getItem('mars-ts:theme:v1') === 'dark') theme = 'dark';
+        } catch {
+          // Blocked storage keeps the light default.
+        }
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="color-scheme"]').content = theme;
       }
     </script>
     %sveltekit.head%

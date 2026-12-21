@@ -266,9 +266,9 @@ export class SimulationState {
     this.dialogText = '';
     this.dialogRequest = request;
     this.releaseDialogModal = this.modals.begin({ kind: 'syscall' });
-    return new Promise((resolve) => {
-      this.resolveDialog = resolve;
-    });
+    const { promise, resolve } = Promise.withResolvers<string | number | null>();
+    this.resolveDialog = resolve;
+    return promise;
   }
   /** Resolve the active dialog once; Cancel and dismissal resume execution, while Stop separately requests simulator termination. */
   completeDialog = (value: string | number | null): void => {

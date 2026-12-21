@@ -10,7 +10,7 @@
     "prepare": "svelte-kit sync",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
-    "lint": "eslint src vite.config.ts eslint.config.js prettier.config.js playwright.config.ts \"tests/**/*.ts\" \"tests/browser/**/*.mjs\"",
+    "lint": "eslint src vite.config.ts eslint.config.js prettier.config.js playwright.config.ts \"tests/**/*.ts\" \"tests/browser/**/*.mjs\" \"tests/web-audit/**/*.mjs\"",
     "format": "prettier --write src schemas package.json vite.config.ts tsconfig.json eslint.config.js prettier.config.js playwright.config.ts tests/browser \"tests/**/*.ts\" \"tests/**/*.mjs\"",
     "test:unit": "vitest",
     "test": "vitest run",
@@ -19,7 +19,10 @@
     "test:browser": "node tests/browser/harness/run.mjs",
     "test:browser:install": "playwright install --with-deps chromium",
     "build:standalone": "node standalone/scripts/build.mjs",
-    "check:standalone": "node --test standalone/scripts/build.test.mjs && node standalone/scripts/check.mjs"
+    "check:standalone": "node --test standalone/scripts/build.test.mjs && node standalone/scripts/check.mjs",
+    "audit:web": "modern-web-guidance legacy-scan src --telemetry=false",
+    "audit:rendered": "node tests/web-audit/rendered.mjs",
+    "audit:mdn": "node tests/web-audit/mdn.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -34,6 +37,7 @@
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-svelte": "^3.24.1",
     "globals": "^17.14.0",
+    "modern-web-guidance": "1.0.5",
     "prettier": "^3.10.1",
     "prettier-plugin-svelte": "^4.1.1",
     "prettier-plugin-tailwindcss": "^0.8.1",

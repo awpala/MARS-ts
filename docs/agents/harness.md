@@ -42,7 +42,7 @@ The Codex rules are Starlark, which rejects tab indentation. Validate them after
 
 ## MCP servers
 
-Both tools declare the first-party `svelte` MCP server; [tooling policy](tooling.md#mcp-servers) owns its source and the switch from Svelte's hosted endpoint to the pinned local server at P1. Never add community MCP servers or third-party plugins.
+Both tools declare the first-party `svelte` MCP server and Mozilla's hosted `mdn` server; [tooling policy](tooling.md#mcp-servers) owns their sources, the switch from Svelte's hosted endpoint to the pinned local server at P1, and MDN's privacy header. Keep [.mcp.json](../../.mcp.json) and [.codex/config.toml](../../.codex/config.toml) aligned; `npm run audit:mdn` reads the MDN endpoint from `.mcp.json`. Never add community MCP servers or third-party plugins.
 
 ## Maintaining the harness
 
@@ -55,5 +55,7 @@ Route browser selection to the canonical [validation scope](workflow.md#browser-
 Behavioral comparison policy lives in the [documentation contract](documentation.md#deviation-catalog-maintenance), with the public baseline in [docs/deviations.md](../deviations.md). Port, UI, analyst, and review roles route there rather than maintaining separate catalogs. Roles limited to assigned code or read-only analysis report needed entry/ADR updates to their coordinating owner; those ownership limits do not make catalog maintenance optional for the overall change. Keep this routing in the canonical skills and their Claude mirror when adjusting the baseline workflow.
 
 The [browser test selector contract](app.md#browser-test-selectors) is canonical for UI hooks and Playwright locators. The Svelte implementation and review skills route there so agents preserve stable test identity during component changes and reject new incidental presentation or DOM-position captures. The `browser-tests/stable-locators` rule in [ESLint](../../eslint.config.js) enforces the syntactic subset during app lint; it does not replace review of dynamic or incidental ordinal captures. Keep those routes and their Claude mirrors synchronized with changes to the convention; the [browser suite guide](../../tests/browser/README.md#locator-contracts) describes its public usage and shared locator helpers.
+
+The [web standards review](workflow.md#web-standards) is canonical for Baseline targets, Modern Web Guidance and MDN use, the `web` tier, and audit-finding triage. The Svelte implementation and review skills and the UI and reviewer roles route there instead of restating it. Keep those routes and their Claude mirrors synchronized when the procedure changes.
 
 When moving guidance, update incoming links, section anchors, and plain-text routing hints in `AGENTS.md`, the guides, the roles, and the skills. Link checks alone do not prove that useful instructions survived a move. When the port reaches a milestone that changes a standing fact (P1 creates the app, P5 removes the legacy tree), update [project scope](project.md), the "current state" lines in `AGENTS.md` and [application engineering](app.md), and the role definitions in the same change.

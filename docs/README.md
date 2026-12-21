@@ -26,6 +26,7 @@ The [Swing Venus UI feature audit](audits/0001-swing-venus-ui-features.md) recor
 | [MIDI syscalls as Web Audio sine tones](adrs/0015-midi-web-audio-tones.md)        | Accepted                        | Injected tone host, sine-wave browser output, autoplay preparation, timed synchronous waits, Stop release, and MIDI sequence oracle evidence |
 | [Standalone HTML distribution](adrs/0016-standalone-html-distribution.md) | Accepted; formal release deferred | Manual single-file build, embedded assets and license, GitHub link fallbacks, file-origin persistence limits, and offline validation |
 | [Portable MARS-ts data and schemas](adrs/0017-portable-mars-data.md) | Accepted | Export MARS and Import MARS, the localStorage-mirroring payload and its checked-in schema, validation, replace-and-restart import, and the `schemas/` directory |
+| [Web standards auditing](adrs/0018-web-standards-auditing.md) | Accepted | Baseline target, Modern Web Guidance source and rendered scans, MDN compatibility lookups, the `web` gate tier, and fidelity limits on audit corrections |
 
 The [Coolify deployment runbook](runbooks/prod-deployment.md) covers ongoing configuration maintenance, releases, smoke checks, and rollback for the live, stable service at `mars-ts.dev`.
 

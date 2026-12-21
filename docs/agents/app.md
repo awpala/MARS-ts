@@ -71,5 +71,6 @@ Run from the repository root:
 - `npm run check`: `svelte-kit sync` then `svelte-check`.
 - `npm run lint` / `npm run lint:fix`, `npm run format` / `npm run format:check`.
 - `npm run test`: Vitest, including oracle-fixture parity tests.
+- `npm run audit:web`, `npm run audit:rendered`, and `npm run audit:mdn`: the [web standards audits](../../tests/web-audit/README.md). The rendered audit serves its own snapshot on an available port from `6279`.
 
-Gate: `check`, `lint`, `format:check`, `test`, and `build` must all pass (`run-checks app`). Type checking does not validate behavior; exercise UI changes through the impacted browser projects/cases under the [browser validation scope](workflow.md#browser-validation-scope). Existing CI retains its full browser sentinel. Use the [Svelte implementation workflow](../../.agents/skills/svelte-code-writer/SKILL.md) for MCP analysis.
+Gate: `check`, `lint`, `format:check`, `test`, and `build` must all pass (`run-checks app`). Browser-facing changes also run `run-checks web` and follow the [web standards review](workflow.md#web-standards). Type checking does not validate behavior; exercise UI changes through the impacted browser projects/cases under the [browser validation scope](workflow.md#browser-validation-scope). Existing CI retains its full browser sentinel. Use the [Svelte implementation workflow](../../.agents/skills/svelte-code-writer/SKILL.md) for MCP analysis.

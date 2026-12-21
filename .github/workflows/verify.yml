@@ -15,7 +15,7 @@ jobs:
   gates:
     name: Harness, docs, legacy oracle, and app gates
     runs-on: ubuntu-26.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v6
       # Same JDK major as the dev container's provisional Java feature; the
@@ -34,5 +34,8 @@ jobs:
       # until then checks.sh reports the app tier as skipped.
       - name: Install app dependencies
         run: if [ -f package-lock.json ]; then npm ci; fi
+      # The web tier's rendered audit captures the built app's hydrated DOM in Chromium.
+      - name: Install Chromium for the rendered web audit
+        run: npm run test:browser:install
       - name: Run all gates
         run: bash .devcontainer/scripts/bin/checks.sh

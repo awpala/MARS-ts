@@ -3,6 +3,13 @@
     "svelte": {
       "type": "stdio",
       "command": "/workspace/node_modules/.bin/svelte-mcp"
+    },
+    "mdn": {
+      "type": "http",
+      "url": "https://mcp.mdn.mozilla.net/",
+      "headers": {
+        "X-Moz-1st-Party-Data-Opt-Out": "1"
+      }
     }
   }
 }

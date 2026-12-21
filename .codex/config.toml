@@ -26,3 +26,11 @@ network_access = true
 # aligned; npm ci installs the pinned first-party executable.
 [mcp_servers.svelte]
 command = "/workspace/node_modules/.bin/svelte-mcp"
+
+# Direct first-party: Mozilla's MDN Web Docs and browser compatibility data for
+# web standards reviews (docs/agents/workflow.md#web-standards). Hosted and
+# experimental; both clients send Mozilla's analytics opt-out header. Keep
+# /.mcp.json aligned; npm run audit:mdn reads the endpoint from it.
+[mcp_servers.mdn]
+url = "https://mcp.mdn.mozilla.net/"
+http_headers = { "X-Moz-1st-Party-Data-Opt-Out" = "1" }
