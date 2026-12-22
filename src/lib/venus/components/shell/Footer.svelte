@@ -39,10 +39,10 @@
     >{position ? `Line ${position.line}, Column ${position.column}` : ''}</span
   >
   <span class={['flex flex-wrap justify-end', editorFeedback && 'gap-x-3']}>
-    {#if status !== null}<span aria-label="Execution status"
+    {#if status !== null}<output aria-label="Execution status"
         >Status: <strong data-testid="execution-status-value">{status}</strong>{!breakpointsEnabled
           ? ' — breakpoints suspended'
-          : ''}</span
+          : ''}</output
       >{/if}
     <span role="status" aria-label="Editor input mode">{editorFeedback}</span>
   </span>

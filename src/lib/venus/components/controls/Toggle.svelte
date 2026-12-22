@@ -87,9 +87,18 @@
     box-shadow: 0 1px 3px #0004;
     transform: translateX(0);
     transition: transform 300ms ease-in-out;
-    will-change: transform;
   }
   .thumb.checked {
     transform: translateX(28px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .thumb {
+      transition-duration: var(--reduced-thumb-duration, 0s);
+    }
+  }
+  @media (forced-colors: active) {
+    .thumb {
+      border: 2px solid ButtonText;
+    }
   }
 </style>

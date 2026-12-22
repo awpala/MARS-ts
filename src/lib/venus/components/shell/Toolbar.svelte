@@ -52,7 +52,7 @@
     icon={suspended ? { glyph: 'BreakpointsDisabled' } : icon}
   />
 {/snippet}
-<div class="toolbar" aria-label="Toolbar">
+<div class="toolbar" role="group" aria-label="Toolbar">
   {#each toolbarGroups as group (group.id)}
     {#if group.id !== 'edit' || !executeView}
       <ToolbarGroup label={group.label}>

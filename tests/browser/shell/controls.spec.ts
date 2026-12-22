@@ -3,7 +3,7 @@ import { openDesktop } from '../harness/openDesktop.js';
 
 test('toolbar keeps shared commands and shows tools for the active view', async ({ page }) => {
   await openDesktop(page);
-  const toolbar = page.getByLabel('Toolbar', { exact: true });
+  const toolbar = page.getByRole('group', { name: 'Toolbar', exact: true });
   const groups = toolbar.getByRole('group');
   const action = (name: string) => toolbar.getByRole('button', { name, exact: true });
   const file = toolbar.getByRole('group', { name: 'File actions', exact: true });
@@ -51,6 +51,55 @@ test('toolbar keeps shared commands and shows tools for the active view', async 
   await expect(action('Assemble')).toBeVisible();
 });
 
+test('keyboard menu dismissal restores the trigger even without native details grouping', async ({
+  page
+}) => {
+  await openDesktop(page);
+  const file = page.getByTestId('menu-file-trigger');
+  const settings = page.getByTestId('menu-settings-trigger');
+  for (const name of ['file', 'settings']) {
+    await page.getByTestId(`menu-${name}`).evaluate((menu) => menu.removeAttribute('name'));
+  }
+  await file.press('Enter');
+  await expect(page.getByTestId('menu-file-content')).toBeVisible();
+  await settings.press('Space');
+  await expect(page.getByTestId('menu-file-content')).toBeHidden();
+  const content = page.getByTestId('menu-settings-content');
+  await expect(content).toBeInViewport({ ratio: 1 });
+  await settings.press('Tab');
+  await expect(
+    content.getByRole('checkbox', { name: 'Show Labels Window (symbol table)' })
+  ).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(content).toBeHidden();
+  await expect(settings).toBeFocused();
+});
+
+test('narrow desktops keep menu actions, switches and the register pane reachable', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 320, height: 480 });
+  await openDesktop(page);
+  await page.getByRole('button', { name: 'Execute', exact: true }).click();
+  await expect(page.getByRole('switch', { name: 'Register banks' })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('link', { name: /MARS-ts on GitHub/ })).toBeInViewport({ ratio: 1 });
+  const settings = page.getByTestId('menu-settings-trigger');
+  await settings.press('Enter');
+  const content = page.getByTestId('menu-settings-content');
+  await expect(content).toBeInViewport({ ratio: 1 });
+  const memory = content.getByRole('button', { name: 'Memory Configuration ...', exact: true });
+  await memory.scrollIntoViewIfNeeded();
+  await expect(memory).toBeInViewport({ ratio: 1 });
+  await memory.press('Enter');
+  await expect(page.getByRole('dialog', { name: 'MIPS Memory Configuration' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(settings).toBeFocused();
+  const workspace = page.getByRole('main');
+  await expect(workspace).toHaveCSS('overflow-x', 'auto');
+  await workspace.evaluate((pane) => (pane.scrollLeft = pane.scrollWidth));
+  await expect(page.getByRole('complementary', { name: 'Registers' })).toBeInViewport({ ratio: 1 });
+});
+
 test('shortcuts highlight only their matching enabled buttons', async ({ page }) => {
   await openDesktop(page);
   const step = page.getByRole('button', { name: 'Step', exact: true });
@@ -75,7 +124,7 @@ test('shortcuts highlight only their matching enabled buttons', async ({ page })
   await source.fill('invalid_instruction');
   await page.keyboard.press('F3');
   await expect.poll(highlights).toContain('Assemble');
-  await expect(page.getByLabel('Execution status')).toHaveText('Status: error');
+  await expect(page.getByRole('status', { name: 'Execution status' })).toHaveText('Status: error');
 
   await source.fill('.text\nnop\nnop\nnop\n');
   await page.keyboard.press('F3');

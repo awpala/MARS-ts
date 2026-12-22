@@ -18,6 +18,7 @@
 <style>
   .toolgroup {
     display: flex;
+    flex-wrap: wrap;
     padding-right: 5px;
     border-right: 1px solid var(--theme-border, #aaa);
   }

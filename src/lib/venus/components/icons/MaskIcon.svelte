@@ -37,4 +37,20 @@
     mask-repeat: no-repeat;
     mask-size: contain;
   }
+  /* The mask paints with a background, which forced colors would replace with the canvas. */
+  @media (forced-colors: active) {
+    .mask-icon {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+    :global(a) .mask-icon {
+      background-color: LinkText;
+    }
+    :global(button) .mask-icon {
+      background-color: ButtonText;
+    }
+    :global(button:disabled) .mask-icon {
+      background-color: GrayText;
+    }
+  }
 </style>

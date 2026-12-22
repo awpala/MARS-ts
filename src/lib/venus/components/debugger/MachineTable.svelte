@@ -128,6 +128,19 @@
     background: var(--memory-background);
     color: var(--memory-foreground);
   }
+  /* Forced colors flatten all row backgrounds. Keep the current step and last writes visible. */
+  @media (forced-colors: active) {
+    .machine-table :global(tr[data-highlight='pc']),
+    .machine-table :global(tr[data-highlight='delay-slot']),
+    .register-highlighting :global(tr[data-highlight='register']),
+    .memory-highlighting :global(td[data-highlight='memory']) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+    .machine-table :global(tr[data-highlight='delay-slot']) {
+      outline-style: dashed;
+    }
+  }
   /* Label navigation selection remains visible across the tables when keyboard focus moves. */
   .machine-table :global(tbody :is(tr, td)[data-selected='true']) {
     background: var(--theme-selected, #c7dff7);

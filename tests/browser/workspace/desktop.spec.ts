@@ -1136,7 +1136,15 @@ test('Import File(s) covers the desktop while the picker is open and relays only
   await page.getByRole('button', { name: 'Import File(s) ...', exact: true }).click();
   await chosen;
   await expect(waiting).toBeVisible();
+  await expect(waiting).not.toHaveAttribute('tabindex');
+  await expect(waiting).toBeFocused();
   await expect(waiting.getByRole('status')).toHaveText('Waiting for file selection…');
+  const spinner = waiting.getByTestId('loading-spinner');
+  await expect(spinner).toHaveCSS('animation-duration', '0.8s');
+  await page.emulateMedia({ reducedMotion: 'reduce', forcedColors: 'active' });
+  await expect(spinner).toHaveCSS('animation-duration', '6s');
+  await expect(spinner).toHaveCSS('border-top-color', 'rgba(0, 0, 0, 0)');
+  await expect(spinner).not.toHaveCSS('border-left-color', 'rgba(0, 0, 0, 0)');
   // The picker closes as canceled while the OS still holds focus; only the cancellation is relayed.
   await losePageFocus(page);
   await picker.dispatchEvent('cancel');
@@ -1147,6 +1155,7 @@ test('Import File(s) covers the desktop while the picker is open and relays only
   await restorePageFocus(page);
   await expect(page.getByRole('dialog')).toHaveCount(0);
   expect(await statuses()).toEqual(['Waiting for file selection…', 'Canceling import…']);
+  await expect(page.getByRole('button', { name: 'Import File(s) ...', exact: true })).toBeFocused();
   await page.getByRole('button', { name: 'New', exact: true }).click();
   await expect(page.getByRole('textbox', { name: /^Source mips\d+\.asm$/ })).toBeVisible();
 });

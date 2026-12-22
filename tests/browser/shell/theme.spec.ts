@@ -70,6 +70,45 @@ test('theme toggle preserves editor and execution state, recolors panes, and per
   await expect(toggle).toHaveAttribute('aria-checked', 'false');
 });
 
+test('forced colors keep masked controls, switch positions and pressed states distinct', async ({
+  page
+}) => {
+  await openDesktop(page);
+  const execute = page.getByRole('button', { name: 'Execute', exact: true });
+  await execute.click();
+  const theme = page.getByRole('switch', { name: 'Dark theme' });
+  const registers = page.getByRole('switch', { name: 'Register banks' });
+  const link = page.getByRole('link', { name: /MARS-ts on GitHub/ });
+  const slower = page.getByRole('button', { name: 'Decrease run speed' });
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ forcedColors: 'active', colorScheme });
+    if (colorScheme === 'dark') await theme.press('Space');
+    for (const control of [theme, registers]) {
+      const thumb = control.getByTestId('toggle-thumb');
+      await expect(thumb).toHaveCSS('border-top-style', 'solid');
+      await expect(thumb).not.toHaveCSS('border-top-width', '0px');
+    }
+    for (const [control, icon] of [
+      [link, 'github'],
+      [slower, 'minus'],
+      [theme, 'sun'],
+      [theme, 'moon']
+    ] as const) {
+      const foreground = await control.evaluate((node) => getComputedStyle(node).color);
+      await expect(control.getByTestId(`mask-icon-${icon}`)).toHaveCSS(
+        'background-color',
+        foreground
+      );
+    }
+    await page.getByRole('slider', { name: 'Run speed' }).press('Tab');
+    await expect(slower).toBeFocused();
+    await expect(execute).toHaveCSS('outline-style', 'solid');
+    await expect(slower).toHaveCSS('outline-style', 'dashed');
+    await execute.focus();
+    await expect(execute).toHaveCSS('outline-style', 'double');
+  }
+});
+
 test('machine tables share one frame and paint stripes and every highlight in both themes', async ({
   page
 }) => {
@@ -173,7 +212,16 @@ test('machine tables share one frame and paint stripes and every highlight in bo
     await expect(registerRows.nth(0)).toHaveCSS('background-color', palette.stripes[0]);
     await expect(registerRows.nth(1)).toHaveCSS('background-color', palette.stripes[1]);
   }
+  await page.emulateMedia({ forcedColors: 'active' });
+  await expect(delaySlot).toHaveCSS('outline-style', 'dashed');
+  await expect(memoryCell).toHaveCSS('outline-style', 'solid');
+  await expect(register).toHaveCSS('outline-style', 'solid');
   await step.click();
+  await expect(page.getByTestId('text-scroll').locator('[data-highlight="pc"]')).toHaveCSS(
+    'outline-style',
+    'solid'
+  );
+  await page.emulateMedia({ forcedColors: 'none' });
   await page.getByRole('button', { name: 'Backstep', exact: true }).click();
   await expect(delaySlot).toHaveAttribute('aria-current', 'step');
   await step.click();

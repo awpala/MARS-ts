@@ -169,11 +169,10 @@
       ]
     }
   ];
-  /** Close this bar's menus. Restore focus to the active summary before opening Help when requested by the desktop. */
-  export function close(restoreFocus = false): void {
+  /** Close this bar's menus. Keep keyboard focus on the summary when hiding a focused item. */
+  export function close(): void {
     element?.querySelectorAll<HTMLDetailsElement>('details[open]').forEach((menu) => {
-      if (restoreFocus && menu.contains(document.activeElement))
-        menu.querySelector('summary')?.focus();
+      if (menu.contains(document.activeElement)) menu.querySelector('summary')?.focus();
       menu.open = false;
     });
   }
@@ -206,7 +205,9 @@
 
 <style>
   .menubar {
+    position: relative;
     display: flex;
+    flex-wrap: wrap;
     gap: 1px;
     padding: 1px 4px;
     border-bottom: 1px solid var(--theme-border, #b0b0b0);

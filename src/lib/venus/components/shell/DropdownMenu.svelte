@@ -63,12 +63,12 @@
             tooltip={item.tooltip}
             disabled={item.disabled}
             onchange={item.onselect}
-            class="w-full px-3 py-1.25 text-left whitespace-nowrap hover:bg-(--theme-hover,#c6dcef)"
+            class="w-full px-3 py-1.25 text-left hover:bg-(--theme-hover,#c6dcef)"
           />
         {:else}
           <Button
             data-testid={testId}
-            class="flex w-full items-center justify-between gap-2 px-3 py-1.25 text-left whitespace-nowrap"
+            class="flex w-full items-center justify-between gap-2 px-3 py-1.25 text-left"
             tooltip={item.tooltip}
             disabled={item.disabled}
             onclick={item.onselect}
@@ -97,15 +97,28 @@
   }
   .menu {
     --selector-gap: 8px;
+    display: grid;
     position: absolute;
     top: 100%;
     left: 0;
     z-index: 20;
     min-width: 230px;
+    width: max-content;
+    max-height: calc(100dvh - 100% - 4px);
+    overflow: auto;
     padding: 3px;
     background: var(--theme-surface, #f5f5f5);
     border: 1px solid var(--theme-border, #919191);
     box-shadow: 2px 3px 5px #0003;
+  }
+  /* Anchor to the whole bar when a menu would extend past the edge of the desktop. */
+  @media (max-width: 36rem) {
+    details {
+      position: static;
+    }
+    .menu {
+      max-width: 100%;
+    }
   }
   .menu hr {
     margin: 3px 4px;

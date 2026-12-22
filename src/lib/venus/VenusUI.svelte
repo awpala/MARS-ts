@@ -29,7 +29,8 @@
   let activeElement = $state<Element | null>(null);
   let highlightedShortcut = $state<string | null>(null);
   let highlightTimer: ReturnType<typeof setTimeout> | undefined;
-  const desktop = provideDesktop(new DesktopState((restoreFocus) => menuBar?.close(restoreFocus)));
+  const closeMenus = () => menuBar?.close();
+  const desktop = provideDesktop(new DesktopState(closeMenus));
   const { workspace, simulation, display } = desktop;
   const executingView = $derived(display.view === 'Execute');
   const position = $derived(
@@ -46,14 +47,11 @@
     Execute:
       'View and control assembly language program execution.  Enabled upon successful assemble.'
   } as const;
-  useDesktopKeyboard(
-    () => menuBar?.close(),
-    (command) => {
-      highlightedShortcut = command;
-      clearTimeout(highlightTimer);
-      highlightTimer = setTimeout(() => (highlightedShortcut = null), 250);
-    }
-  );
+  useDesktopKeyboard(closeMenus, (command) => {
+    highlightedShortcut = command;
+    clearTimeout(highlightTimer);
+    highlightTimer = setTimeout(() => (highlightedShortcut = null), 250);
+  });
   onDestroy(() => clearTimeout(highlightTimer));
   onMount(desktop.mount);
 </script>
@@ -188,6 +186,7 @@
     display: flex;
     flex: 1;
     min-height: 0;
+    overflow: auto;
     padding: 4px;
     gap: 0;
   }

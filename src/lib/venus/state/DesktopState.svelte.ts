@@ -190,7 +190,7 @@ export class DesktopState {
   canEditTabs = $derived(!this.simulation.running && !this.hasModal);
 
   /** Create during Svelte component initialization; effects are released with that component. */
-  constructor(private readonly closeMenus: (restoreFocus?: boolean) => void) {
+  constructor(private readonly closeMenus: () => void) {
     $effect(() => {
       if (this.ready) this.display.persist(this.workspace.autoSave);
     });
@@ -345,14 +345,7 @@ export class DesktopState {
       return;
     }
     const confirmClear = command === 'clearBreakpoints' && this.display.promptClearBreakpoints;
-    if (command !== 'autoSave')
-      this.closeMenus(
-        isHelpCommand(command) ||
-          command === 'memoryConfiguration' ||
-          command === 'exceptionHandler' ||
-          command === 'dump' ||
-          confirmClear
-      );
+    if (command !== 'autoSave') this.closeMenus();
     if (isHelpCommand(command)) {
       this.modals.open({
         kind: 'help',

@@ -8,8 +8,14 @@ const { url, headers } = config.mcpServers.mdn;
 
 /** Features the shipped desktop relies on; keep in step with the web audit guide. */
 const defaultKeys = [
+  'html.elements.details.name',
   'html.elements.dialog',
+  'html.elements.output',
   'html.global_attributes.inert',
+  'css.at-rules.media.forced-colors',
+  'css.at-rules.media.prefers-reduced-motion',
+  'css.properties.forced-color-adjust.none',
+  'css.types.color.system-color',
   'css.selectors.has',
   'css.properties.overscroll-behavior',
   'css.properties.caret-shape',

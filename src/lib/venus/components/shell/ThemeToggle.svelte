@@ -34,6 +34,10 @@
 </Toggle>
 
 <style>
+  /* The theme switch keeps its short slide under the desktop's appearance contract. */
+  :global(.theme-control) {
+    --reduced-thumb-duration: 300ms;
+  }
   /* The glyphs render inside MaskIcon within Toggle, so their classes are targeted explicitly. */
   :global(.theme-control .sun),
   :global(.theme-control .moon) {

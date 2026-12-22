@@ -109,6 +109,25 @@ test('Register banks and their switch belong to Execute and preserve visibility,
   await expect(divider).toHaveAttribute('aria-valuenow', width!);
 });
 
+test('reduced motion skips the register sidebar and switch slides', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await openDesktop(page);
+  await page.getByRole('button', { name: 'Execute', exact: true }).click();
+  const toggle = page.getByRole('switch', { name: 'Register banks', exact: true });
+  const sidebar = page.getByTestId('register-sidebar');
+  await expect(toggle.getByTestId('toggle-thumb')).toHaveCSS('transition-duration', '0s');
+  await toggle.press('Space');
+  await expect(sidebar).toHaveCount(0);
+  await toggle.press('Space');
+  await expect(toggle).toHaveAttribute('aria-checked', 'true');
+  await expect(sidebar).toBeVisible();
+  expect(
+    await sidebar.evaluate((node) =>
+      node.getAnimations().some((animation) => Number(animation.effect?.getTiming().duration) > 0)
+    )
+  ).toBe(false);
+});
+
 test('register Name cells describe their legacy roles in all three banks', async ({ page }) => {
   await openDesktop(page);
   await page.getByRole('button', { name: 'Execute', exact: true }).click();

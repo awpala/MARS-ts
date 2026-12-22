@@ -54,6 +54,18 @@ On 2026-12-22 both scans again reported no findings: the source scan across 38 g
 
 Both Baseline-limited CSS features joined the MDN lookup's defaults. Modal scroll containment changes no workflow or default, and the overwrite caret's shape is presentation, so neither has a deviation entry.
 
+### Keyboard, viewport, and display preferences
+
+The next review found no scanner warnings. Exercising the desktop with keyboard input, a narrow viewport, and Chromium's emulated display preferences exposed issues outside those rules.
+
+- Escape from a menu item left focus on the document body. The menu bar now focuses the summary before collapsing a menu containing focus. The [shell controls scenarios](../../tests/browser/shell/controls.spec.ts) also exercise the existing outside-click handler without `details[name]`. Web Platform Status lists exclusive disclosure groups as Baseline newly available. Mouse and keyboard activation of another summary still close the previous menu without that feature.
+- The toolbar and execution status had labels on generic containers. A named group preserves each toolbar control's native Tab stop, and a native `output` exposes the execution status. The [transfer dialog](../../src/lib/venus/components/dialogs/TransferStatusDialog.svelte) relies on native modal focus without the prohibited `tabindex` attribute.
+- At narrow widths the desktop clipped menu commands, switches, and register contents. The menu bar and toolbar can wrap, dropdowns scroll within the viewport, and the workspace can scroll horizontally while preserving pane sizes.
+- Forced colors erased background-painted icons, switch thumbs, and state highlights. The [theme scenarios](../../tests/browser/shell/theme.spec.ts) check system-colored masks and visible borders and outlines. Only the masks and spinner opt out of automatic color replacement in these controls, using the user's system palette. Apple platforms report forced colors inactive.
+- With reduced motion enabled, the register sidebar and ordinary switches change immediately. The loading indicator keeps rotating slowly while its status remains visible. The [explicit theme-switch exception](../../IMPLEMENTATION.md#theme-and-repository-controls) remains in force.
+
+These corrections preserve the desktop's commands, defaults, and simulation behavior. The MDN lookup now includes disclosure grouping, `output`, the two media features, forced color adjustment, and system colors.
+
 ## Consequences
 
 - Browser-facing changes gain a documented review step and two CI scans. CI installs Chromium for the Verify job, adding provisioning time.

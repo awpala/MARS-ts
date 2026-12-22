@@ -73,4 +73,16 @@
     border-color: var(--theme-accent-border, #849eb5);
     background: var(--theme-hover, #dbe8f2);
   }
+  @media (forced-colors: active) {
+    button[aria-pressed='true'] {
+      outline: 2px solid Highlight;
+      outline-offset: -3px;
+    }
+    button:focus-visible {
+      outline-style: dashed;
+    }
+    button[aria-pressed='true']:focus-visible {
+      outline: 3px double Highlight;
+    }
+  }
 </style>

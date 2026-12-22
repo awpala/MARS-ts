@@ -9,7 +9,7 @@
 
 <!-- @component Accessible loading status with a continuously rotating spinner. The caller owns positioning and visibility. -->
 <div class="loading-status" role="status">
-  <span class="loading-spinner" aria-hidden="true"></span>
+  <span class="loading-spinner" data-testid="loading-spinner" aria-hidden="true"></span>
   <span>{label}</span>
 </div>
 
@@ -26,7 +26,18 @@
     border-top-color: var(--theme-focus, #315e88);
     border-radius: 50%;
     animation: loading-spin 0.8s linear infinite;
-    will-change: transform;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .loading-spinner {
+      animation-duration: 6s;
+    }
+  }
+  @media (forced-colors: active) {
+    .loading-spinner {
+      forced-color-adjust: none;
+      border-color: CanvasText;
+      border-top-color: transparent;
+    }
   }
   @keyframes loading-spin {
     to {

@@ -14,7 +14,6 @@
   {@attach openModalDialog}
   aria-label={status}
   aria-busy="true"
-  tabindex="-1"
   oncancel={(event) => event.preventDefault()}
 >
   <LoadingSpinner label={status} />
