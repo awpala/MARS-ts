@@ -113,6 +113,18 @@ input[type='checkbox'] {
   accent-color: var(--theme-accent, #507b9f);
 }
 
+/* Scroll gestures inside a native modal dialog or over its backdrop do not reach the desktop,
+   which scrolls when the viewport is shorter than its minimum height (for example, when zoomed).
+   The backdrop needs overflow to become a scroll container. Containment for content that does not
+   overflow is a progressive enhancement; Safari contains only an overflowing dialog's scrolling. */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
 /* Themed floating description shared by tooltips and the source editor's instruction help. */
 .popup-surface {
   padding: 6px 9px;

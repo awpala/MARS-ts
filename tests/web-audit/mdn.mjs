@@ -11,6 +11,8 @@ const defaultKeys = [
   'html.elements.dialog',
   'html.global_attributes.inert',
   'css.selectors.has',
+  'css.properties.overscroll-behavior',
+  'css.properties.caret-shape',
   'html.elements.meta.name.color-scheme',
   'html.elements.meta.name.text-scale',
   'api.Window.showSaveFilePicker',

@@ -350,6 +350,8 @@
     -webkit-text-fill-color: transparent;
     font-variant-ligatures: none;
   }
+  /* The underscore overwrite caret, like jEdit's, is a progressive enhancement: caret-shape is
+     Baseline limited, so other browsers keep the bar caret while overwrite typing still applies. */
   .source-surface textarea.overwriting {
     caret-shape: underscore;
   }

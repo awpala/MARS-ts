@@ -587,3 +587,45 @@ test('only toggle tooltips remain visible through pointer clicks until hover end
   await expect(textLabel).toHaveAttribute('aria-pressed', 'true');
   await expect(tooltip).toHaveCount(0);
 });
+
+test('modal dialogs keep wheel scrolling from reaching the desktop in short viewports', async ({
+  page
+}) => {
+  await page.setViewportSize({ width: 1000, height: 360 });
+  await openDesktop(page);
+  const documentScroll = () => page.evaluate(() => document.scrollingElement!.scrollTop);
+  const wheelAt = async (x: number, y: number) => {
+    await page.mouse.move(x, y);
+    await page.mouse.wheel(0, 300);
+  };
+
+  // The desktop's minimum height exceeds this viewport, so the document itself scrolls.
+  await wheelAt(500, 200);
+  await expect.poll(documentScroll).toBeGreaterThan(0);
+  await page.evaluate(() => document.scrollingElement!.scrollTo(0, 0));
+
+  await page.getByRole('button', { name: 'Help', exact: true }).click();
+  const help = page.getByRole('dialog', { name: 'MARS Help', exact: true });
+  await help
+    .getByRole('group', { name: 'Help topics', exact: true })
+    .getByRole('button', { name: 'MARS', exact: true })
+    .click();
+  await help
+    .getByRole('group', { name: 'MARS topics', exact: true })
+    .getByRole('button', { name: 'Debugging', exact: true })
+    .click();
+  const article = help.getByRole('region', { name: 'Interactive Debugging', exact: true });
+  await expect(article).toContainText('2000');
+  const articleBox = (await article.boundingBox())!;
+  await wheelAt(articleBox.x + articleBox.width / 2, articleBox.y + articleBox.height / 2);
+  await expect.poll(() => article.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+
+  // Neither the backdrop nor the dialog's non-scrolling header chains to the desktop.
+  const dialogBox = (await help.boundingBox())!;
+  await wheelAt(5, 5);
+  await wheelAt(dialogBox.x + 40, dialogBox.y + 10);
+  await page.evaluate(async () => {
+    for (let frame = 0; frame < 4; frame++) await new Promise(requestAnimationFrame);
+  });
+  expect(await documentScroll()).toBe(0);
+});

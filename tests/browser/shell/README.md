@@ -1,6 +1,6 @@
 # Shell and control browser scenarios
 
-This group owns shared desktop controls and presentation: menus and toolbar actions, keyboard and selection feedback, run-speed controls, theme switching, and enabled/disabled styling. Scenarios identify controls through accessible semantics or dedicated hooks and inspect the intended interaction, state, or visual feedback.
+This group owns shared desktop controls and presentation: menus and toolbar actions, keyboard and selection feedback, run-speed controls, theme switching, native modal scroll containment, and enabled/disabled styling. Scenarios identify controls through accessible semantics or dedicated hooks and inspect the intended interaction, state, or visual feedback.
 
 Run-speed coverage treats exhaustive stepping, maximum-endpoint theme/layout, and preference persistence/recovery as independent contracts. Keep them in focused cases under the existing scenario deadline so each failure identifies the affected behavior.
 

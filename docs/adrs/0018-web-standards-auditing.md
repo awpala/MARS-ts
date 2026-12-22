@@ -41,6 +41,19 @@ The guide's broader advice for that finding, a system-preference default with a 
 
 The MDN lookup also confirms that the two Baseline-limited features in use are enhancements. `meta name="text-scale"` is ignored outside Chromium. `showSaveFilePicker` falls back to a download link ([ADR 0003](0003-browser-file-workflows.md)).
 
+Correction (2026-12-22): two more Baseline-limited CSS features were already in use, the source editor's `caret-shape` and the Help views' `overscroll-behavior`. The follow-up audit below records them.
+
+## Follow-up audit
+
+On 2026-12-22 both scans again reported no findings: the source scan across 38 guides and the rendered scan across all seven pages. The scanner looks only for legacy patterns. It cannot see features too new for the Baseline target. This audit therefore also inventoried the CSS the static build ships and the browser APIs the desktop calls, then checked each newer feature with MDN and Web Platform Status:
+
+- `caret-shape: underscore` draws jEdit's underscore overwrite caret. It is Baseline limited, supported only in Chromium-based browsers. Elsewhere the caret stays a bar and overwrite typing still applies, so it is an enhancement. The rule's comment records the fallback.
+- `overscroll-behavior` is Baseline limited because Safari ignores it on scroll containers without scrollable overflow. Following Modern Web Guidance, the shared stylesheet now contains overscroll on native modal dialogs and their backdrops. The desktop has a minimum height, so a short or zoomed viewport makes the document scroll, and before this change wheel input over a modal or its backdrop scrolled the desktop beneath. Safari contains only an overflowing dialog's own scrolling, while the modal still traps focus and leaves the desktop inert. The [shell browser scenarios](../../tests/browser/shell/controls.spec.ts) cover this in Chromium.
+- `user-select` became Baseline newly available in December 2026, when Safari added the unprefixed property. The build already emits `-webkit-user-select` beside it.
+- The other features checked are Baseline widely available: `lh`, `dvh`, `color-mix()`, `forced-colors`, `forced-color-adjust`, `mask-image`, `:modal`, `deflate-raw` decompression streams, `beforeinput`, and the asynchronous clipboard. The clipboard actions already report a denied permission ([deviation catalog](../deviations.md)). `focus({ preventScroll })` is a hint that Android browsers ignore.
+
+Both Baseline-limited CSS features joined the MDN lookup's defaults. Modal scroll containment changes no workflow or default, and the overwrite caret's shape is presentation, so neither has a deviation entry.
+
 ## Consequences
 
 - Browser-facing changes gain a documented review step and two CI scans. CI installs Chromium for the Verify job, adding provisioning time.
